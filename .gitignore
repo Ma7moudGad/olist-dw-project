@@ -1,0 +1,7 @@
+*.pbix
+*.bak
+*.mdf
+*.ldf
+data/
+*.user
+.DS_Store

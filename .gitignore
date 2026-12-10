@@ -5,3 +5,7 @@
 data/
 *.user
 .DS_Store
+.vs/
+bin/
+obj/
+*.suo

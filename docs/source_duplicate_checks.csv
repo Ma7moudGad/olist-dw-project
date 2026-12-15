@@ -1,0 +1,8 @@
+key,duplicate_occurrences
+Orders.order_id,0
+Customers.customer_id,0
+Products.product_id,0
+Sellers.seller_id,0
+OrderItems.order_id+order_item_id,0
+Payments.order_id+payment_sequential,0
+Reviews.review_id,814

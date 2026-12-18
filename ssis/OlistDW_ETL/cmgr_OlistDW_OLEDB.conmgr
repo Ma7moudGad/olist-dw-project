@@ -11,6 +11,6 @@
     <DTS:ConnectionManager
       DTS:ConnectRetryCount="1"
       DTS:ConnectRetryInterval="5"
-      DTS:ConnectionString="Data Source=.\SQLEXPRESS01;Initial Catalog=OlistDW;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-OlistDW_ETL-{913FDABC-F0DB-46FE-99B0-EA2F39A931F5}.\SQLEXPRESS01.OlistDW;Auto Translate=False;" />
+      DTS:ConnectionString="Data Source=.\SQLEXPRESS01;Initial Catalog=OlistDW;Provider=SQLOLEDB.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-OlistDW_ETL-{913FDABC-F0DB-46FE-99B0-EA2F39A931F5}.\SQLEXPRESS01.OlistDW;" />
   </DTS:ObjectData>
 </DTS:ConnectionManager>

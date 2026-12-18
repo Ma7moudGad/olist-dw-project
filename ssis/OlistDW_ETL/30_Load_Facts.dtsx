@@ -12,8 +12,8 @@
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="28"
-  DTS:VersionGUID="{16BB5737-47B7-4A7F-9B53-91190F5BD088}">
+  DTS:VersionBuild="33"
+  DTS:VersionGUID="{D0932706-3A8E-465E-BF6D-CCBD8733BAD6}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:PackageParameters>
@@ -105,7 +105,7 @@
       DTS:DTSID="{87226F0E-7AE5-4688-B377-E09C4BF03672}"
       DTS:IncludeInDebugDump="6789"
       DTS:Namespace="User"
-      DTS:ObjectName="Variable8Payments_Rejected">
+      DTS:ObjectName="Payments_Rejected">
       <DTS:VariableValue
         DTS:DataType="3">0</DTS:VariableValue>
     </DTS:Variable>
@@ -4879,7 +4879,1844 @@ LEFT JOIN (SELECT order_id, review_score,
       <DTS:Variables />
       <DTS:ObjectData>
         <pipeline
-          version="1" />
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Fact_Payments\DER Payments Error Metadata"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="DER Payments Error Metadata"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_Fact_Payments\DER Payments Error Metadata.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\DER Payments Error Metadata.Inputs[Derived Column Input].Columns[order_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="order_id"
+                      lineageId="Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[order_id]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Fact_Payments\DER Payments Error Metadata.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT_Fact_Payments\DER Payments Error Metadata.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\DER Payments Error Metadata.Outputs[Derived Column Output].Columns[SourceTable]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\DFT_Fact_Payments\DER Payments Error Metadata.Outputs[Derived Column Output].Columns[SourceTable]"
+                      name="SourceTable"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,100)"Fact_Payments"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,100)"Fact_Payments"</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\DER Payments Error Metadata.Outputs[Derived Column Output].Columns[BusinessKey]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\DFT_Fact_Payments\DER Payments Error Metadata.Outputs[Derived Column Output].Columns[BusinessKey]"
+                      name="BusinessKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,100)#{Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[order_id]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,100)order_id</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\DER Payments Error Metadata.Outputs[Derived Column Output].Columns[RunID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\DFT_Fact_Payments\DER Payments Error Metadata.Outputs[Derived Column Output].Columns[RunID]"
+                      name="RunID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_STR,50,1252)@[$Package::RunID]</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_STR,50,1252)@[$Package::RunID]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\DER Payments Error Metadata.Outputs[Derived Column Output].Columns[PackageName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\DFT_Fact_Payments\DER Payments Error Metadata.Outputs[Derived Column Output].Columns[PackageName]"
+                      name="PackageName"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,100)@[System::PackageName]</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,100)@[System::PackageName]</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Fact_Payments\DER Payments Error Metadata.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT_Fact_Payments\DER Payments Error Metadata.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\DER Payments Error Metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Fact_Payments\DER Payments Error Metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\DER Payments Error Metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Fact_Payments\DER Payments Error Metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Fact_Payments\DER Reason Invalid Payment"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="DER Reason Invalid Payment"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_Fact_Payments\DER Reason Invalid Payment.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Fact_Payments\DER Reason Invalid Payment.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT_Fact_Payments\DER Reason Invalid Payment.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\DER Reason Invalid Payment.Outputs[Derived Column Output].Columns[ErrorReason]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\DFT_Fact_Payments\DER Reason Invalid Payment.Outputs[Derived Column Output].Columns[ErrorReason]"
+                      name="ErrorReason"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,100)"Invalid payment row"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,100)"Invalid payment row"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Fact_Payments\DER Reason Invalid Payment.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT_Fact_Payments\DER Reason Invalid Payment.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\DER Reason Invalid Payment.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Fact_Payments\DER Reason Invalid Payment.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\DER Reason Invalid Payment.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Fact_Payments\DER Reason Invalid Payment.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Fact_Payments\DER Reason Order Missing"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="DER Reason Order Missing"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_Fact_Payments\DER Reason Order Missing.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Fact_Payments\DER Reason Order Missing.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT_Fact_Payments\DER Reason Order Missing.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\DER Reason Order Missing.Outputs[Derived Column Output].Columns[ErrorReason]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\DFT_Fact_Payments\DER Reason Order Missing.Outputs[Derived Column Output].Columns[ErrorReason]"
+                      name="ErrorReason"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,100)"Order not in Fact_Orders"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,100)"Order not in Fact_Orders"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Fact_Payments\DER Reason Order Missing.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT_Fact_Payments\DER Reason Order Missing.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\DER Reason Order Missing.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Fact_Payments\DER Reason Order Missing.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\DER Reason Order Missing.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Fact_Payments\DER Reason Order Missing.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Fact_Payments\Derived Column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_Fact_Payments\Derived Column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\Derived Column.Inputs[Derived Column Input].Columns[PaymentTypeKey]"
+                      cachedDataType="i4"
+                      cachedName="PaymentTypeKey"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_Fact_Payments\LKP PaymentType.Outputs[Lookup Match Output].Columns[PaymentTypeKey]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[ISNULL](#{Package\DFT_Fact_Payments\LKP PaymentType.Outputs[Lookup Match Output].Columns[PaymentTypeKey]}) ? -1 : #{Package\DFT_Fact_Payments\LKP PaymentType.Outputs[Lookup Match Output].Columns[PaymentTypeKey]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">ISNULL(PaymentTypeKey) ? -1 : PaymentTypeKey</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Fact_Payments\Derived Column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT_Fact_Payments\Derived Column.Inputs[Derived Column Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Fact_Payments\Derived Column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT_Fact_Payments\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Fact_Payments\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Fact_Payments\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Fact_Payments\DST ErrorRows (Payments)"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="DST ErrorRows (Payments)"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[etl].[ErrorRows]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1256</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Connections[OleDbConnection]"
+                  connectionManagerID="{913FDABC-F0DB-46FE-99B0-EA2F39A931F5}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[__SQLEXPRESS01.OlistDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Inputs[OLE DB Destination Input].Columns[ErrorReason]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ErrorReason"
+                      externalMetadataColumnId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Inputs[OLE DB Destination Input].ExternalColumns[ErrorReason]"
+                      lineageId="Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[ErrorReason]" />
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Inputs[OLE DB Destination Input].Columns[SourceTable]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="SourceTable"
+                      externalMetadataColumnId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Inputs[OLE DB Destination Input].ExternalColumns[SourceTable]"
+                      lineageId="Package\DFT_Fact_Payments\DER Payments Error Metadata.Outputs[Derived Column Output].Columns[SourceTable]" />
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Inputs[OLE DB Destination Input].Columns[BusinessKey]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="BusinessKey"
+                      externalMetadataColumnId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Inputs[OLE DB Destination Input].ExternalColumns[BusinessKey]"
+                      lineageId="Package\DFT_Fact_Payments\DER Payments Error Metadata.Outputs[Derived Column Output].Columns[BusinessKey]" />
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Inputs[OLE DB Destination Input].Columns[RunID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="RunID"
+                      externalMetadataColumnId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Inputs[OLE DB Destination Input].ExternalColumns[RunID]"
+                      lineageId="Package\DFT_Fact_Payments\DER Payments Error Metadata.Outputs[Derived Column Output].Columns[RunID]" />
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Inputs[OLE DB Destination Input].Columns[PackageName]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="PackageName"
+                      externalMetadataColumnId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Inputs[OLE DB Destination Input].ExternalColumns[PackageName]"
+                      lineageId="Package\DFT_Fact_Payments\DER Payments Error Metadata.Outputs[Derived Column Output].Columns[PackageName]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Inputs[OLE DB Destination Input].ExternalColumns[ErrorRowID]"
+                      dataType="i4"
+                      name="ErrorRowID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Inputs[OLE DB Destination Input].ExternalColumns[RunID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="RunID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Inputs[OLE DB Destination Input].ExternalColumns[PackageName]"
+                      dataType="wstr"
+                      length="100"
+                      name="PackageName" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Inputs[OLE DB Destination Input].ExternalColumns[SourceTable]"
+                      dataType="wstr"
+                      length="100"
+                      name="SourceTable" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Inputs[OLE DB Destination Input].ExternalColumns[BusinessKey]"
+                      dataType="wstr"
+                      length="100"
+                      name="BusinessKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Inputs[OLE DB Destination Input].ExternalColumns[ErrorReason]"
+                      dataType="wstr"
+                      length="500"
+                      name="ErrorReason" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Inputs[OLE DB Destination Input].ExternalColumns[LoadTime]"
+                      dataType="wstr"
+                      length="19"
+                      name="LoadTime" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Fact_Payments\DST Fact_Payments"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="DST Fact_Payments"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[fact].[Fact_Payments]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1256</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Fact_Payments\DST Fact_Payments.Connections[OleDbConnection]"
+                  connectionManagerID="{913FDABC-F0DB-46FE-99B0-EA2F39A931F5}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[__SQLEXPRESS01.OlistDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Fact_Payments\DST Fact_Payments.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\DST Fact_Payments.Inputs[OLE DB Destination Input].Columns[order_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="order_id"
+                      externalMetadataColumnId="Package\DFT_Fact_Payments\DST Fact_Payments.Inputs[OLE DB Destination Input].ExternalColumns[order_id]"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[order_id]" />
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\DST Fact_Payments.Inputs[OLE DB Destination Input].Columns[payment_sequential]"
+                      cachedDataType="i4"
+                      cachedName="payment_sequential"
+                      externalMetadataColumnId="Package\DFT_Fact_Payments\DST Fact_Payments.Inputs[OLE DB Destination Input].ExternalColumns[payment_sequential]"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_sequential]" />
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\DST Fact_Payments.Inputs[OLE DB Destination Input].Columns[payment_installments]"
+                      cachedDataType="i4"
+                      cachedName="payment_installments"
+                      externalMetadataColumnId="Package\DFT_Fact_Payments\DST Fact_Payments.Inputs[OLE DB Destination Input].ExternalColumns[payment_installments]"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_installments]" />
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\DST Fact_Payments.Inputs[OLE DB Destination Input].Columns[payment_value]"
+                      cachedDataType="numeric"
+                      cachedName="payment_value"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT_Fact_Payments\DST Fact_Payments.Inputs[OLE DB Destination Input].ExternalColumns[payment_value]"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_value]" />
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\DST Fact_Payments.Inputs[OLE DB Destination Input].Columns[PaymentTypeKey]"
+                      cachedDataType="i4"
+                      cachedName="PaymentTypeKey"
+                      externalMetadataColumnId="Package\DFT_Fact_Payments\DST Fact_Payments.Inputs[OLE DB Destination Input].ExternalColumns[PaymentTypeKey]"
+                      lineageId="Package\DFT_Fact_Payments\LKP PaymentType.Outputs[Lookup Match Output].Columns[PaymentTypeKey]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Fact_Payments\DST Fact_Payments.Inputs[OLE DB Destination Input].ExternalColumns[PaymentKey]"
+                      dataType="i4"
+                      name="PaymentKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Fact_Payments\DST Fact_Payments.Inputs[OLE DB Destination Input].ExternalColumns[order_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="order_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Fact_Payments\DST Fact_Payments.Inputs[OLE DB Destination Input].ExternalColumns[payment_sequential]"
+                      dataType="i4"
+                      name="payment_sequential" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Fact_Payments\DST Fact_Payments.Inputs[OLE DB Destination Input].ExternalColumns[PaymentTypeKey]"
+                      dataType="i4"
+                      name="PaymentTypeKey" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Fact_Payments\DST Fact_Payments.Inputs[OLE DB Destination Input].ExternalColumns[payment_installments]"
+                      dataType="i4"
+                      name="payment_installments" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Fact_Payments\DST Fact_Payments.Inputs[OLE DB Destination Input].ExternalColumns[payment_value]"
+                      dataType="numeric"
+                      name="payment_value"
+                      precision="10"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Fact_Payments\DST Fact_Payments.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT_Fact_Payments\DST Fact_Payments.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\DST Fact_Payments.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Fact_Payments\DST Fact_Payments.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\DST Fact_Payments.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Fact_Payments\DST Fact_Payments.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Fact_Payments\LKP Order"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP Order"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT order_id FROM fact.Fact_Orders</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT order_id FROM fact.Fact_Orders) [refTable]
+where [refTable].[order_id] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="order_id" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[order_id]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1256</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Fact_Payments\LKP Order.Connections[OleDbConnection]"
+                  connectionManagerID="{913FDABC-F0DB-46FE-99B0-EA2F39A931F5}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[__SQLEXPRESS01.OlistDW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Fact_Payments\LKP Order.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\LKP Order.Inputs[Lookup Input].Columns[order_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="order_id"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[order_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">order_id</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Fact_Payments\LKP Order.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT_Fact_Payments\LKP Order.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Fact_Payments\LKP Order.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT_Fact_Payments\LKP Order.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Fact_Payments\LKP Order.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT_Fact_Payments\LKP Order.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\LKP Order.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Fact_Payments\LKP Order.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\LKP Order.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Fact_Payments\LKP Order.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Fact_Payments\LKP PaymentType"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP PaymentType"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT payment_type, PaymentTypeKey FROM dim.Dim_PaymentType</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT payment_type, PaymentTypeKey FROM dim.Dim_PaymentType) [refTable]
+where [refTable].[payment_type] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="payment_type" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="PaymentTypeKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_type]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1256</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Fact_Payments\LKP PaymentType.Connections[OleDbConnection]"
+                  connectionManagerID="{913FDABC-F0DB-46FE-99B0-EA2F39A931F5}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[__SQLEXPRESS01.OlistDW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Fact_Payments\LKP PaymentType.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\LKP PaymentType.Inputs[Lookup Input].Columns[payment_type]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="payment_type"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_type]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">payment_type</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Fact_Payments\LKP PaymentType.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT_Fact_Payments\LKP PaymentType.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\LKP PaymentType.Outputs[Lookup Match Output].Columns[PaymentTypeKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\DFT_Fact_Payments\LKP PaymentType.Outputs[Lookup Match Output].Columns[PaymentTypeKey]"
+                      name="PaymentTypeKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">PaymentTypeKey</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Fact_Payments\LKP PaymentType.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT_Fact_Payments\LKP PaymentType.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Fact_Payments\LKP PaymentType.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT_Fact_Payments\LKP PaymentType.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\LKP PaymentType.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Fact_Payments\LKP PaymentType.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\LKP PaymentType.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Fact_Payments\LKP PaymentType.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Fact_Payments\RC Payments Extracted"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="RC Payments Extracted">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::Payments_Extracted</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT_Fact_Payments\RC Payments Extracted.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Fact_Payments\RC Payments Extracted.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT_Fact_Payments\RC Payments Extracted.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Fact_Payments\RC Payments Loaded"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="RC Payments Loaded">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::Payments_Loaded</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT_Fact_Payments\RC Payments Loaded.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Fact_Payments\RC Payments Loaded.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT_Fact_Payments\RC Payments Loaded.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Fact_Payments\RC Payments Rejected"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="RC Payments Rejected">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::Payments_Rejected</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT_Fact_Payments\RC Payments Rejected.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Fact_Payments\RC Payments Rejected.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT_Fact_Payments\RC Payments Rejected.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Fact_Payments\SPLIT Payments Valid"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="SPLIT Payments Valid"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_Fact_Payments\SPLIT Payments Valid.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\SPLIT Payments Valid.Inputs[Conditional Split Input].Columns[order_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="order_id"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[order_id]" />
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\SPLIT Payments Valid.Inputs[Conditional Split Input].Columns[payment_sequential]"
+                      cachedDataType="i4"
+                      cachedName="payment_sequential"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_sequential]" />
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\SPLIT Payments Valid.Inputs[Conditional Split Input].Columns[payment_value]"
+                      cachedDataType="numeric"
+                      cachedName="payment_value"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_value]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Fact_Payments\SPLIT Payments Valid.Outputs[InvalidPayment]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="InvalidPayment"
+                  synchronousInputId="Package\DFT_Fact_Payments\SPLIT Payments Valid.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">[ISNULL](#{Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[order_id]}) || [ISNULL](#{Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_sequential]}) || [ISNULL](#{Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_value]}) || #{Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_value]} &lt; 0</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">ISNULL(order_id) || ISNULL(payment_sequential) || ISNULL(payment_value) || payment_value &lt; 0</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Fact_Payments\SPLIT Payments Valid.Outputs[Valid]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Valid"
+                  synchronousInputId="Package\DFT_Fact_Payments\SPLIT Payments Valid.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Fact_Payments\SPLIT Payments Valid.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\DFT_Fact_Payments\SPLIT Payments Valid.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\SPLIT Payments Valid.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Fact_Payments\SPLIT Payments Valid.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\SPLIT Payments Valid.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Fact_Payments\SPLIT Payments Valid.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Fact_Payments\SRC Payments"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC Payments"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[stg].[Payments]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1256</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Fact_Payments\SRC Payments.Connections[OleDbConnection]"
+                  connectionManagerID="{913FDABC-F0DB-46FE-99B0-EA2F39A931F5}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[__SQLEXPRESS01.OlistDW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[order_id]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].ExternalColumns[order_id]"
+                      length="50"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[order_id]"
+                      name="order_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_sequential]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].ExternalColumns[payment_sequential]"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_sequential]"
+                      name="payment_sequential"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_type]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].ExternalColumns[payment_type]"
+                      length="50"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_type]"
+                      name="payment_type"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_installments]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].ExternalColumns[payment_installments]"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_installments]"
+                      name="payment_installments"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_value]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].ExternalColumns[payment_value]"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_value]"
+                      name="payment_value"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[source_file]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].ExternalColumns[source_file]"
+                      length="255"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[source_file]"
+                      name="source_file"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[load_time]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].ExternalColumns[load_time]"
+                      length="19"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[load_time]"
+                      name="load_time"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].ExternalColumns[order_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="order_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].ExternalColumns[payment_sequential]"
+                      dataType="i4"
+                      name="payment_sequential" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].ExternalColumns[payment_type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="payment_type" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].ExternalColumns[payment_installments]"
+                      dataType="i4"
+                      name="payment_installments" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].ExternalColumns[payment_value]"
+                      dataType="numeric"
+                      name="payment_value"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].ExternalColumns[source_file]"
+                      dataType="wstr"
+                      length="255"
+                      name="source_file" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].ExternalColumns[load_time]"
+                      dataType="wstr"
+                      length="19"
+                      name="load_time" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Error Output].Columns[order_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Error Output].Columns[order_id]"
+                      name="order_id" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Error Output].Columns[payment_sequential]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Error Output].Columns[payment_sequential]"
+                      name="payment_sequential" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Error Output].Columns[payment_type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Error Output].Columns[payment_type]"
+                      name="payment_type" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Error Output].Columns[payment_installments]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Error Output].Columns[payment_installments]"
+                      name="payment_installments" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Error Output].Columns[payment_value]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Error Output].Columns[payment_value]"
+                      name="payment_value"
+                      precision="10"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Error Output].Columns[source_file]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Error Output].Columns[source_file]"
+                      name="source_file" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Error Output].Columns[load_time]"
+                      dataType="wstr"
+                      length="19"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Error Output].Columns[load_time]"
+                      name="load_time" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Fact_Payments\UNION Payments Rejected"
+              componentClassID="Microsoft.UnionAll"
+              contactInfo="Union All;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Combines rows from multiple data flows without sorting. For example, add rows back to a data flow after correction of errors. If sorting is important, we recommend using the Merge transformation."
+              name="UNION Payments Rejected"
+              version="1">
+              <inputs>
+                <input
+                  refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Inputs[Union All Input 3]"
+                  hasSideEffects="true"
+                  name="Union All Input 3">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Inputs[Union All Input 3].Columns[order_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="order_id"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[order_id]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[order_id]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Inputs[Union All Input 3].Columns[payment_sequential]"
+                      cachedDataType="i4"
+                      cachedName="payment_sequential"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_sequential]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[payment_sequential]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Inputs[Union All Input 3].Columns[payment_type]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="payment_type"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_type]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[payment_type]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Inputs[Union All Input 3].Columns[payment_installments]"
+                      cachedDataType="i4"
+                      cachedName="payment_installments"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_installments]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[payment_installments]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Inputs[Union All Input 3].Columns[payment_value]"
+                      cachedDataType="numeric"
+                      cachedName="payment_value"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_value]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[payment_value]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Inputs[Union All Input 3].Columns[source_file]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="source_file"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[source_file]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[source_file]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Inputs[Union All Input 3].Columns[load_time]"
+                      cachedDataType="wstr"
+                      cachedLength="19"
+                      cachedName="load_time"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[load_time]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[load_time]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Inputs[Union All Input 3].Columns[ErrorReason]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ErrorReason"
+                      lineageId="Package\DFT_Fact_Payments\DER Reason Invalid Payment.Outputs[Derived Column Output].Columns[ErrorReason]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[ErrorReason]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Inputs[Union All Input 1]"
+                  hasSideEffects="true"
+                  name="Union All Input 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Inputs[Union All Input 1].Columns[order_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="order_id"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[order_id]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[order_id]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Inputs[Union All Input 1].Columns[payment_sequential]"
+                      cachedDataType="i4"
+                      cachedName="payment_sequential"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_sequential]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[payment_sequential]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Inputs[Union All Input 1].Columns[payment_type]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="payment_type"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_type]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[payment_type]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Inputs[Union All Input 1].Columns[payment_installments]"
+                      cachedDataType="i4"
+                      cachedName="payment_installments"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_installments]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[payment_installments]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Inputs[Union All Input 1].Columns[payment_value]"
+                      cachedDataType="numeric"
+                      cachedName="payment_value"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[payment_value]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[payment_value]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Inputs[Union All Input 1].Columns[source_file]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="source_file"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[source_file]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[source_file]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Inputs[Union All Input 1].Columns[load_time]"
+                      cachedDataType="wstr"
+                      cachedLength="19"
+                      cachedName="load_time"
+                      lineageId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output].Columns[load_time]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[load_time]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Inputs[Union All Input 1].Columns[ErrorReason]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ErrorReason"
+                      lineageId="Package\DFT_Fact_Payments\DER Reason Order Missing.Outputs[Derived Column Output].Columns[ErrorReason]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[ErrorReason]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Inputs[Union All Input 2]"
+                  dangling="true"
+                  hasSideEffects="true"
+                  name="Union All Input 2">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1]"
+                  name="Union All Output 1">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[order_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[order_id]"
+                      name="order_id" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[payment_sequential]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[payment_sequential]"
+                      name="payment_sequential" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[payment_type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[payment_type]"
+                      name="payment_type" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[payment_installments]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[payment_installments]"
+                      name="payment_installments" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[payment_value]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[payment_value]"
+                      name="payment_value"
+                      precision="10"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[source_file]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[source_file]"
+                      name="source_file" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[load_time]"
+                      dataType="wstr"
+                      length="19"
+                      lineageId="Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[load_time]"
+                      name="load_time" />
+                    <outputColumn
+                      refId="Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[ErrorReason]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1].Columns[ErrorReason]"
+                      name="ErrorReason" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Fact_Payments.Paths[Derived Column Output]"
+              endId="Package\DFT_Fact_Payments\LKP Order.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\DFT_Fact_Payments\Derived Column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT_Fact_Payments.Paths[Derived Column Output1]"
+              endId="Package\DFT_Fact_Payments\UNION Payments Rejected.Inputs[Union All Input 3]"
+              name="Derived Column Output"
+              startId="Package\DFT_Fact_Payments\DER Reason Invalid Payment.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT_Fact_Payments.Paths[Derived Column Output2]"
+              endId="Package\DFT_Fact_Payments\UNION Payments Rejected.Inputs[Union All Input 1]"
+              name="Derived Column Output"
+              startId="Package\DFT_Fact_Payments\DER Reason Order Missing.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT_Fact_Payments.Paths[Derived Column Output3]"
+              endId="Package\DFT_Fact_Payments\RC Payments Rejected.Inputs[Row Count Input 1]"
+              name="Derived Column Output"
+              startId="Package\DFT_Fact_Payments\DER Payments Error Metadata.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT_Fact_Payments.Paths[InvalidPayment]"
+              endId="Package\DFT_Fact_Payments\DER Reason Invalid Payment.Inputs[Derived Column Input]"
+              name="InvalidPayment"
+              startId="Package\DFT_Fact_Payments\SPLIT Payments Valid.Outputs[InvalidPayment]" />
+            <path
+              refId="Package\DFT_Fact_Payments.Paths[Lookup Match Output]"
+              endId="Package\DFT_Fact_Payments\Derived Column.Inputs[Derived Column Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT_Fact_Payments\LKP PaymentType.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT_Fact_Payments.Paths[Lookup Match Output1]"
+              endId="Package\DFT_Fact_Payments\RC Payments Loaded.Inputs[Row Count Input 1]"
+              name="Lookup Match Output"
+              startId="Package\DFT_Fact_Payments\LKP Order.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT_Fact_Payments.Paths[Lookup No Match Output]"
+              endId="Package\DFT_Fact_Payments\DER Reason Order Missing.Inputs[Derived Column Input]"
+              name="Lookup No Match Output"
+              startId="Package\DFT_Fact_Payments\LKP Order.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\DFT_Fact_Payments.Paths[OLE DB Source Output]"
+              endId="Package\DFT_Fact_Payments\RC Payments Extracted.Inputs[Row Count Input 1]"
+              name="OLE DB Source Output"
+              startId="Package\DFT_Fact_Payments\SRC Payments.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\DFT_Fact_Payments.Paths[Row Count Output 1]"
+              endId="Package\DFT_Fact_Payments\SPLIT Payments Valid.Inputs[Conditional Split Input]"
+              name="Row Count Output 1"
+              startId="Package\DFT_Fact_Payments\RC Payments Extracted.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\DFT_Fact_Payments.Paths[Row Count Output 11]"
+              endId="Package\DFT_Fact_Payments\DST Fact_Payments.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\DFT_Fact_Payments\RC Payments Loaded.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\DFT_Fact_Payments.Paths[Row Count Output 12]"
+              endId="Package\DFT_Fact_Payments\DST ErrorRows (Payments).Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\DFT_Fact_Payments\RC Payments Rejected.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\DFT_Fact_Payments.Paths[Union All Output 1]"
+              endId="Package\DFT_Fact_Payments\DER Payments Error Metadata.Inputs[Derived Column Input]"
+              name="Union All Output 1"
+              startId="Package\DFT_Fact_Payments\UNION Payments Rejected.Outputs[Union All Output 1]" />
+            <path
+              refId="Package\DFT_Fact_Payments.Paths[Valid]"
+              endId="Package\DFT_Fact_Payments\LKP PaymentType.Inputs[Lookup Input]"
+              name="Valid"
+              startId="Package\DFT_Fact_Payments\SPLIT Payments Valid.Outputs[Valid]" />
+          </paths>
+        </pipeline>
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
@@ -6127,6 +7964,436 @@ LEFT JOIN (SELECT order_id, review_score,
       </Property>
     </Properties>
   </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT_Fact_Payments">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\DFT_Fact_Payments\SRC Payments"
+          TopLeft="191.999997138977,15.9999997615814" />
+        <NodeLayout
+          Size="188.8,41.6"
+          Id="Package\DFT_Fact_Payments\RC Payments Extracted"
+          TopLeft="168.999997481704,81.9999987781049" />
+        <EdgeLayout
+          Id="Package\DFT_Fact_Payments.Paths[OLE DB Source Output]"
+          TopLeft="265.09999731034,57.5999997615814">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,24.3999990165235"
+              Start="0,0"
+              End="0,16.8999990165235">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.8999990165235" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="182.4,41.6"
+          Id="Package\DFT_Fact_Payments\SPLIT Payments Valid"
+          TopLeft="176.999997362494,150.999997749925" />
+        <EdgeLayout
+          Id="Package\DFT_Fact_Payments.Paths[Row Count Output 1]"
+          TopLeft="265.799997422099,123.599998778105">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,27.3999989718198"
+              Start="0,0"
+              End="0,19.8999989718198">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.8999989718198" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\DFT_Fact_Payments\LKP PaymentType"
+          TopLeft="192.999997124076,221.999996691942" />
+        <EdgeLayout
+          Id="Package\DFT_Fact_Payments.Paths[Valid]"
+          TopLeft="271.799997243285,192.599997749925">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,29.3999989420176"
+              Start="0,0"
+              End="0,21.8999989420176">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.8999989420176" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-11.351171875,6.07548775225879,22.70234375,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\DFT_Fact_Payments\Derived Column"
+          TopLeft="194.999997094274,288.999995693564" />
+        <EdgeLayout
+          Id="Package\DFT_Fact_Payments.Paths[Lookup Match Output]"
+          TopLeft="273.399997109175,263.599996691942">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,25.3999990016221"
+              Start="0,0"
+              End="0,17.8999990016221">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.8999990016221" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,3.14531200081106,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="127.2,41.6"
+          Id="Package\DFT_Fact_Payments\LKP Order"
+          TopLeft="206.99999691546,356.999994680285" />
+        <EdgeLayout
+          Id="Package\DFT_Fact_Payments.Paths[Derived Column Output]"
+          TopLeft="270.999997004867,330.599995693564">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,26.399998986721"
+              Start="0,0"
+              End="0,18.899998986721">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.899998986721" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="180,41.6"
+          Id="Package\DFT_Fact_Payments\RC Payments Loaded"
+          TopLeft="181.999997287989,428.999993607402" />
+        <EdgeLayout
+          Id="Package\DFT_Fact_Payments.Paths[Lookup Match Output1]"
+          TopLeft="271.299997101724,398.599994680285">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,30.3999989271163"
+              Start="0,0"
+              End="0,22.8999989271163">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.8999989271163" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,5.64531196355816,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="174.4,41.6"
+          Id="Package\DFT_Fact_Payments\DST Fact_Payments"
+          TopLeft="185.999997228384,496.999992594123" />
+        <EdgeLayout
+          Id="Package\DFT_Fact_Payments.Paths[Row Count Output 11]"
+          TopLeft="272.599997258186,470.599993607402">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,26.3999989867212"
+              Start="0,0"
+              End="0,18.8999989867212">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.8999989867212" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="216,41.6"
+          Id="Package\DFT_Fact_Payments\DER Reason Invalid Payment"
+          TopLeft="389.799996706843,190.499997161329" />
+        <NodeLayout
+          Size="206.4,41.6"
+          Id="Package\DFT_Fact_Payments\DER Reason Order Missing"
+          TopLeft="379.999994337559,353.999994724989" />
+        <EdgeLayout
+          Id="Package\DFT_Fact_Payments.Paths[InvalidPayment]"
+          TopLeft="359.399997362494,171.799997749925">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="30.3999993443487,39.499999411404"
+              Start="0,0"
+              End="22.8999993443487,39.499999411404">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="11.1999996721743,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="11.1999996721743,0"
+                    Point2="15.1999996721743,0"
+                    Point3="15.1999996721743,4" />
+                  <mssgle:LineSegment
+                    End="15.1999996721743,35.499999411404" />
+                  <mssgle:CubicBezierSegment
+                    Point1="15.1999996721743,35.499999411404"
+                    Point2="15.1999996721743,39.499999411404"
+                    Point3="19.1999996721743,39.499999411404" />
+                  <mssgle:LineSegment
+                    End="22.8999993443487,39.499999411404" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-19.5529886090757,-17.609375,69.5059765625,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Fact_Payments.Paths[Lookup No Match Output]"
+          TopLeft="334.19999691546,376.299994702637">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="45.7999974220991,0"
+              Start="0,0"
+              End="38.2999974220991,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="38.2999974220991,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-36.6563880077004,5,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="204.8,41.6"
+          Id="Package\DFT_Fact_Payments\UNION Payments Rejected"
+          TopLeft="616.499993257225,284.999995753169" />
+        <EdgeLayout
+          Id="Package\DFT_Fact_Payments.Paths[Derived Column Output1]"
+          TopLeft="497.799996706843,232.099997161329">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="221.099996550382,52.8999985918404"
+              Start="0,0"
+              End="221.099996550382,45.3999985918404">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.4499992959202" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,22.4499992959202"
+                    Point2="0,26.4499992959202"
+                    Point3="4,26.4499992959202" />
+                  <mssgle:LineSegment
+                    End="217.099996550382,26.4499992959202" />
+                  <mssgle:CubicBezierSegment
+                    Point1="217.099996550382,26.4499992959202"
+                    Point2="221.099996550382,26.4499992959202"
+                    Point3="221.099996550382,30.4499992959202" />
+                  <mssgle:LineSegment
+                    End="221.099996550382,45.3999985918404" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Fact_Payments.Paths[Derived Column Output2]"
+          TopLeft="483.199994337559,353.999994724989">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="235.699998919666,-27.3999989718199"
+              Start="0,0"
+              End="235.699998919666,-19.8999989718199">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-9.69999948590993" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-9.69999948590993"
+                    Point2="0,-13.6999994859099"
+                    Point3="4,-13.6999994859099" />
+                  <mssgle:LineSegment
+                    End="231.699998919666,-13.6999994859099" />
+                  <mssgle:CubicBezierSegment
+                    Point1="231.699998919666,-13.6999994859099"
+                    Point2="235.699998919666,-13.6999994859099"
+                    Point3="235.699998919666,-17.6999994859099" />
+                  <mssgle:LineSegment
+                    End="235.699998919666,-19.8999989718199" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="221.6,41.6"
+          Id="Package\DFT_Fact_Payments\DER Payments Error Metadata"
+          TopLeft="609.999993592501,418.749993760139" />
+        <EdgeLayout
+          Id="Package\DFT_Fact_Payments.Paths[Union All Output 1]"
+          TopLeft="751.699993257225,326.599995753169">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-30.899999664724,92.1499980069696"
+              Start="0,0"
+              End="-30.899999664724,84.6499980069696">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.2886038446807" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,33.2886038446807"
+                    Point2="0,37.2886038446807"
+                    Point3="-4,37.2886038446807" />
+                  <mssgle:LineSegment
+                    End="-26.899999664724,37.2886038446807" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-26.899999664724,37.2886038446807"
+                    Point2="-30.899999664724,37.2886038446807"
+                    Point3="-30.899999664724,41.2886038446807" />
+                  <mssgle:LineSegment
+                    End="-30.899999664724,84.6499980069696" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="186.4,41.6"
+          Id="Package\DFT_Fact_Payments\RC Payments Rejected"
+          TopLeft="626.249993573875,499.999992549419" />
+        <EdgeLayout
+          Id="Package\DFT_Fact_Payments.Paths[Derived Column Output3]"
+          TopLeft="720.124993583188,460.349993760139">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,39.6499987892807"
+              Start="0,0"
+              End="0,32.1499987892807">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.1499987892807" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="207.2,41.6"
+          Id="Package\DFT_Fact_Payments\DST ErrorRows (Payments)"
+          TopLeft="617.499993704259,572.499991469085" />
+        <EdgeLayout
+          Id="Package\DFT_Fact_Payments.Paths[Row Count Output 12]"
+          TopLeft="720.274993639067,541.599992549419">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,30.8999989196657"
+              Start="0,0"
+              End="0,23.3999989196657">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.3999989196657" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
   <PipelineComponentMetadata
     design-time-name="Package\DFT_Fact_OrderItems\OLE DB Source SRC OrderItems">
     <Properties>
@@ -6224,6 +8491,91 @@ LEFT JOIN (SELECT order_id, review_score,
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\DFT_Fact_OrderItems\DST ErrorRows (Items)">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Fact_Payments\SRC Payments">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Fact_Payments\LKP PaymentType">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Fact_Payments\LKP Order">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Fact_Payments\DST Fact_Payments">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Fact_Payments\DST ErrorRows (Payments)">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>

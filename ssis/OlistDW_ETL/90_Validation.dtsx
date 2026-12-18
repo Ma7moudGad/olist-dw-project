@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
   DTS:CreationDate="12/10/2026 7:57:54 PM"
@@ -7,14 +7,587 @@
   DTS:CreatorName="LAPTOP-SV4KKTIV\mahqa"
   DTS:DTSID="{FF01B666-861D-4985-9C79-5D34183DD527}"
   DTS:ExecutableType="Microsoft.Package"
-  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LastModifiedProductVersion="16.0.5685.2"
   DTS:LocaleID="3073"
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionGUID="{16C6DCA4-57FB-4D1A-8F44-758B01699085}">
+  DTS:VersionBuild="10"
+  DTS:VersionGUID="{2C734E8D-1E92-4CE0-92BA-E4A158ADEE2E}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
-  <DTS:Variables />
-  <DTS:Executables />
+  <DTS:PackageParameters>
+    <DTS:PackageParameter
+      DTS:CreationName=""
+      DTS:DataType="8"
+      DTS:DTSID="{33447ACC-8F0D-4F77-B6C0-3FE44C6783B1}"
+      DTS:ObjectName="RunID">
+      <DTS:Property
+        DTS:DataType="8"
+        DTS:Name="ParameterValue">STANDALONE</DTS:Property>
+    </DTS:PackageParameter>
+  </DTS:PackageParameters>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{584EDDBF-9873-4856-930C-3B297BCB8CCC}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="DuplicateGroups">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A3F44A74-F101-49EA-9D9C-3078EAC6C56D}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;Dup=&quot; + (DT_WSTR,10)@[User::DuplicateGroups] &#xA;+ &quot;; Orphans=&quot; + (DT_WSTR,10)@[User::OrphanRows] &#xA;+ &quot;; MissingUnknown=&quot; + (DT_WSTR,10)@[User::MissingUnknownMembers] &#xA;+ &quot;; NegDays=&quot; + (DT_WSTR,10)@[User::NegativeDeliveryDays] &#xA;+ &quot;; NonDelivMetrics=&quot; + (DT_WSTR,10)@[User::NonDeliveredWithMetrics] &#xA;+ &quot;; BadScores=&quot; + (DT_WSTR,10)@[User::InvalidReviewScores] &#xA;+ &quot;; UnkCust=&quot; + (DT_WSTR,10)@[User::UnknownCustomerOrders] &#xA;+ &quot;; UnkItems=&quot; + (DT_WSTR,10)@[User::UnknownItems] &#xA;+ &quot;; UnkPay=&quot; + (DT_WSTR,10)@[User::UnknownPayments]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="IntegrityNotes">
+      <DTS:VariableValue
+        DTS:DataType="8">Dup=0; Orphans=0; MissingUnknown=0; NegDays=0; NonDelivMetrics=0; BadScores=0; UnkCust=0; UnkItems=0; UnkPay=0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{510D2D8C-015E-47EE-8656-FECFAEF25D81}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="(@[User::DuplicateGroups] == 0 &amp;&amp; @[User::OrphanRows] == 0 &amp;&amp; @[User::MissingUnknownMembers] == 0 &amp;&amp; @[User::NegativeDeliveryDays] == 0 &amp;&amp; @[User::NonDeliveredWithMetrics] == 0 &amp;&amp; @[User::InvalidReviewScores] == 0) ? &quot;Success&quot; : &quot;Failed&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="IntegrityStatus">
+      <DTS:VariableValue
+        DTS:DataType="8">Success</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C15470AD-FC79-47B1-A6E2-006002225E09}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="InvalidReviewScores">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C3E5AB48-C7BA-41C8-8708-54C09DAA0F16}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ItemsExtracted">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{40445F65-4272-4EBE-BFB2-E732D25273DA}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ItemsLoaded">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{AC903315-ED41-4011-8483-1540572D2656}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ItemsRejected">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{12A09F33-6070-4A49-9657-4411597F25B6}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::ItemsExtracted] == @[User::ItemsLoaded] + @[User::ItemsRejected] ? &quot;Success&quot; : &quot;Failed&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ItemsStatus">
+      <DTS:VariableValue
+        DTS:DataType="8">Success</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{315F4736-750B-481D-BA85-7B91B4499C47}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="MissingUnknownMembers">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{6F3F057B-7061-4F40-B4CF-93EEB678543A}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NegativeDeliveryDays">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{01092AAE-94E6-468E-9507-8F60E45873BC}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NonDeliveredWithMetrics">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{2D5FF0DB-2B1A-4E42-A182-D939AFA426B4}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="OrdersExtracted">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{15B42A67-FD9C-4147-AD2F-A53E0B13B9B8}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="OrdersLoaded">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{38E70B45-28E2-4CB4-AFA0-0D5A390919B0}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="OrdersRejected">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{8A55906A-ABAE-4940-89E8-AFC7BDC163E4}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::OrdersExtracted] == @[User::OrdersLoaded] + @[User::OrdersRejected] ? &quot;Success&quot; : &quot;Failed&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="OrdersStatus">
+      <DTS:VariableValue
+        DTS:DataType="8">Success</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D434A56B-F039-4F7E-A356-ACC315C3B627}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="OrphanRows">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{51AD67B5-764E-4AC2-9257-4A155DA58C96}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="PaymentsExtracted">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{8C33BA01-F46E-4B9B-A45F-14E7DC23FFBA}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="PaymentsLoaded">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F4332027-5041-4ED6-A273-25D2C9CE89C9}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="PaymentsRejected">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C680F620-882C-49AE-A1A2-74B4CEE3DBFA}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::PaymentsExtracted] == @[User::PaymentsLoaded] + @[User::PaymentsRejected] ? &quot;Success&quot; : &quot;Failed&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="PaymentsStatus">
+      <DTS:VariableValue
+        DTS:DataType="8">Success</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{3E394237-B5D7-42A8-B31D-DFB2221170A2}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="UnknownCustomerOrders">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{03086BF0-DAAB-4D76-B266-469F37F0F236}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="UnknownItems">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A9B9BDDE-B64A-4365-A547-D2CBC8C03F29}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="UnknownPayments">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Audit Integrity"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{1863AA87-D8E3-4EF3-8F02-C6D4E30D71A4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Audit Integrity"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{913FDABC-F0DB-46FE-99B0-EA2F39A931F5}"
+          SQLTask:SqlStatementSource="INSERT INTO etl.AuditLog (RunID, PackageName, TaskName, EndTime, Status, Notes) &#xA;VALUES (?, '90_Validation', 'Integrity checks', SYSDATETIME(), ?, ?); &#xA;&#xA;Parameters: 0 = $Package::RunID (VARCHAR), 1 = User::IntegrityStatus (VARCHAR), 2 = User::IntegrityNotes (NVARCHAR). " xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Audit Row Counts"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{05ED4F78-8D07-4D73-89D5-ECB91EC9F006}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Audit Row Counts"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{913FDABC-F0DB-46FE-99B0-EA2F39A931F5}"
+          SQLTask:SqlStatementSource="INSERT INTO etl.AuditLog (RunID, PackageName, TaskName, EndTime, Status, RowsExtracted, RowsLoaded, RowsRejected) &#xA;VALUES (?, '90_Validation', 'Fact_Orders',     SYSDATETIME(), ?, ?, ?, ?), &#xA;       (?, '90_Validation', 'Fact_OrderItems', SYSDATETIME(), ?, ?, ?, ?), &#xA;       (?, '90_Validation', 'Fact_Payments',   SYSDATETIME(), ?, ?, ?, ?); " xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Package::RunID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::OrdersStatus"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::OrdersExtracted"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="User::OrdersLoaded"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="4"
+            SQLTask:DtsVariableName="User::OrdersRejected"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="5"
+            SQLTask:DtsVariableName="$Package::RunID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="6"
+            SQLTask:DtsVariableName="User::ItemsStatus"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="7"
+            SQLTask:DtsVariableName="User::ItemsExtracted"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="8"
+            SQLTask:DtsVariableName="User::ItemsLoaded"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="9"
+            SQLTask:DtsVariableName="User::ItemsRejected"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="10"
+            SQLTask:DtsVariableName="$Package::RunID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="11"
+            SQLTask:DtsVariableName="User::PaymentsStatus"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="12"
+            SQLTask:DtsVariableName="User::PaymentsExtracted"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="13"
+            SQLTask:DtsVariableName="User::PaymentsLoaded"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="14"
+            SQLTask:DtsVariableName="User::PaymentsRejected"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Get Integrity Checks"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{A4E7ACD3-2CEF-49B8-9F26-6DAD37791998}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Get Integrity Checks"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{913FDABC-F0DB-46FE-99B0-EA2F39A931F5}"
+          SQLTask:BypassPrepare="False"
+          SQLTask:SqlStatementSource="SELECT&#xA; (SELECT COUNT(*) FROM (SELECT order_id FROM fact.Fact_Orders GROUP BY order_id HAVING COUNT(*) &gt; 1) d1)&#xA; + (SELECT COUNT(*) FROM (SELECT order_id, order_item_id FROM fact.Fact_OrderItems GROUP BY order_id, order_item_id HAVING COUNT(*) &gt; 1) d2)&#xA; + (SELECT COUNT(*) FROM (SELECT order_id, payment_sequential FROM fact.Fact_Payments GROUP BY order_id, payment_sequential HAVING COUNT(*) &gt; 1) d3) AS DuplicateGroups,&#xA; (SELECT COUNT(*) FROM fact.Fact_OrderItems i WHERE NOT EXISTS (SELECT 1 FROM fact.Fact_Orders o WHERE o.order_id = i.order_id))&#xA; + (SELECT COUNT(*) FROM fact.Fact_Payments p WHERE NOT EXISTS (SELECT 1 FROM fact.Fact_Orders o WHERE o.order_id = p.order_id))&#xA; + (SELECT COUNT(*) FROM fact.Fact_Orders o WHERE NOT EXISTS (SELECT 1 FROM dim.Dim_Customer c WHERE c.CustomerKey = o.CustomerKey)) AS OrphanRows,&#xA; (SELECT COUNT(*) FROM (&#xA;    SELECT (SELECT COUNT(*) FROM dim.Dim_Customer WHERE CustomerKey = -1) AS c&#xA;    UNION ALL SELECT (SELECT COUNT(*) FROM dim.Dim_Product WHERE ProductKey = -1)&#xA;    UNION ALL SELECT (SELECT COUNT(*) FROM dim.Dim_Seller WHERE SellerKey = -1)&#xA;    UNION ALL SELECT (SELECT COUNT(*) FROM dim.Dim_PaymentType WHERE PaymentTypeKey = -1)&#xA;  ) u WHERE u.c &lt;&gt; 1) AS MissingUnknownMembers,&#xA; (SELECT COUNT(*) FROM fact.Fact_Orders WHERE delivery_days &lt; 0) AS NegativeDeliveryDays,&#xA; (SELECT COUNT(*) FROM fact.Fact_Orders WHERE order_status &lt;&gt; 'delivered' AND (delivery_days IS NOT NULL OR is_late IS NOT NULL)) AS NonDeliveredWithMetrics,&#xA; (SELECT COUNT(*) FROM fact.Fact_Orders WHERE review_score IS NOT NULL AND review_score NOT BETWEEN 1 AND 5) AS InvalidReviewScores,&#xA; (SELECT COUNT(*) FROM fact.Fact_Orders WHERE CustomerKey = -1) AS UnknownCustomerOrders,&#xA; (SELECT COUNT(*) FROM fact.Fact_OrderItems WHERE ProductKey = -1 OR SellerKey = -1) AS UnknownItems,&#xA; (SELECT COUNT(*) FROM fact.Fact_Payments WHERE PaymentTypeKey = -1) AS UnknownPayments;"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="DuplicateGroups"
+            SQLTask:DtsVariableName="User::DuplicateGroups" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="OrphanRows"
+            SQLTask:DtsVariableName="User::OrphanRows" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="MissingUnknownMembers"
+            SQLTask:DtsVariableName="User::MissingUnknownMembers" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="NegativeDeliveryDays"
+            SQLTask:DtsVariableName="User::NegativeDeliveryDays" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="NonDeliveredWithMetrics"
+            SQLTask:DtsVariableName="User::NonDeliveredWithMetrics" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="InvalidReviewScores"
+            SQLTask:DtsVariableName="User::InvalidReviewScores" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="UnknownCustomerOrders"
+            SQLTask:DtsVariableName="User::UnknownCustomerOrders" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="UnknownItems"
+            SQLTask:DtsVariableName="User::UnknownItems" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="UnknownPayments"
+            SQLTask:DtsVariableName="User::UnknownPayments" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Get Row Counts"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{7A59A86B-6E15-4A17-8715-C703001A81EB}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Get Row Counts"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{913FDABC-F0DB-46FE-99B0-EA2F39A931F5}"
+          SQLTask:SqlStatementSource="ql &#xA;&#xA;SELECT &#xA; (SELECT COUNT(*) FROM stg.Orders)            AS OrdersExtracted, &#xA; (SELECT COUNT(*) FROM fact.Fact_Orders)      AS OrdersLoaded, &#xA; (SELECT COUNT(*) FROM etl.ErrorRows WHERE SourceTable = 'Fact_Orders')     AS OrdersRejected, &#xA; (SELECT COUNT(*) FROM stg.OrderItems)        AS ItemsExtracted, &#xA; (SELECT COUNT(*) FROM fact.Fact_OrderItems)  AS ItemsLoaded, &#xA; (SELECT COUNT(*) FROM etl.ErrorRows WHERE SourceTable = 'Fact_OrderItems') AS ItemsRejected, &#xA; (SELECT COUNT(*) FROM stg.Payments)          AS PaymentsExtracted, &#xA; (SELECT COUNT(*) FROM fact.Fact_Payments)    AS PaymentsLoaded, &#xA; (SELECT COUNT(*) FROM etl.ErrorRows WHERE SourceTable = 'Fact_Payments')   AS PaymentsRejected; "
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="OrdersExtracted"
+            SQLTask:DtsVariableName="User::OrdersExtracted" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="OrdersLoaded"
+            SQLTask:DtsVariableName="User::OrdersLoaded" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="OrdersRejected"
+            SQLTask:DtsVariableName="User::OrdersRejected" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="ItemsExtracted"
+            SQLTask:DtsVariableName="User::ItemsExtracted" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="ItemsLoaded"
+            SQLTask:DtsVariableName="User::ItemsLoaded" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="ItemsRejected"
+            SQLTask:DtsVariableName="User::ItemsRejected" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="PaymentsExtracted"
+            SQLTask:DtsVariableName="User::PaymentsExtracted" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="PaymentsLoaded"
+            SQLTask:DtsVariableName="User::PaymentsLoaded" />
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="PaymentsRejected"
+            SQLTask:DtsVariableName="User::PaymentsRejected" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{5B77FDA9-2663-4997-BC0F-137D74DDD05D}"
+      DTS:From="Package\SQL - Get Row Counts"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\SQL - Get Integrity Checks" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{A7717821-A5B4-4BE3-A8EC-A6A0C99971F4}"
+      DTS:From="Package\SQL - Get Integrity Checks"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\SQL - Audit Row Counts" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{2765A31E-DD63-4DAD-BE57-95AEB3B35CD7}"
+      DTS:From="Package\SQL - Audit Row Counts"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\SQL - Audit Integrity" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="172,41.6"
+          Id="Package\SQL - Audit Integrity"
+          TopLeft="107.766663707131,292.066664635671" />
+        <NodeLayout
+          Size="191.2,41.6"
+          Id="Package\SQL - Audit Row Counts"
+          TopLeft="100.266664116912,210.599998535514" />
+        <NodeLayout
+          Size="202.4,41.6"
+          Id="Package\SQL - Get Integrity Checks"
+          TopLeft="97.4999946728351,129.999999095996" />
+        <NodeLayout
+          Size="184,41.6"
+          Id="Package\SQL - Get Row Counts"
+          TopLeft="102.499994399647,58.0666662628783" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="196.599994536241,99.6666662628783">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,30.3333328331179"
+              Start="0,0"
+              End="0,22.8333328331179">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.8333328331179" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="197.283329394874,171.599999095996">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38.9999994395177"
+              Start="0,0"
+              End="0,31.4999994395177">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.4999994395177" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="194.816663912022,252.199998535514">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,39.8666661001576"
+              Start="0,0"
+              End="0,32.3666661001576">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.3666661001576" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>

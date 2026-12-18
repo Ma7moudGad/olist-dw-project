@@ -12,8 +12,8 @@
   DTS:ObjectName="Package1"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="10"
-  DTS:VersionGUID="{2C734E8D-1E92-4CE0-92BA-E4A158ADEE2E}">
+  DTS:VersionBuild="12"
+  DTS:VersionGUID="{734A87A2-01A7-4C01-BD8E-6422CEE49670}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:PackageParameters>
@@ -261,7 +261,26 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{913FDABC-F0DB-46FE-99B0-EA2F39A931F5}"
-          SQLTask:SqlStatementSource="INSERT INTO etl.AuditLog (RunID, PackageName, TaskName, EndTime, Status, Notes) &#xA;VALUES (?, '90_Validation', 'Integrity checks', SYSDATETIME(), ?, ?); &#xA;&#xA;Parameters: 0 = $Package::RunID (VARCHAR), 1 = User::IntegrityStatus (VARCHAR), 2 = User::IntegrityNotes (NVARCHAR). " xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="INSERT INTO etl.AuditLog (RunID, PackageName, TaskName, EndTime, Status, Notes)&#xA;VALUES (?, '90_Validation', 'Integrity checks', SYSDATETIME(), ?, ?);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="$Package::RunID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::IntegrityStatus"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::IntegrityNotes"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
@@ -433,7 +452,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{913FDABC-F0DB-46FE-99B0-EA2F39A931F5}"
-          SQLTask:SqlStatementSource="ql &#xA;&#xA;SELECT &#xA; (SELECT COUNT(*) FROM stg.Orders)            AS OrdersExtracted, &#xA; (SELECT COUNT(*) FROM fact.Fact_Orders)      AS OrdersLoaded, &#xA; (SELECT COUNT(*) FROM etl.ErrorRows WHERE SourceTable = 'Fact_Orders')     AS OrdersRejected, &#xA; (SELECT COUNT(*) FROM stg.OrderItems)        AS ItemsExtracted, &#xA; (SELECT COUNT(*) FROM fact.Fact_OrderItems)  AS ItemsLoaded, &#xA; (SELECT COUNT(*) FROM etl.ErrorRows WHERE SourceTable = 'Fact_OrderItems') AS ItemsRejected, &#xA; (SELECT COUNT(*) FROM stg.Payments)          AS PaymentsExtracted, &#xA; (SELECT COUNT(*) FROM fact.Fact_Payments)    AS PaymentsLoaded, &#xA; (SELECT COUNT(*) FROM etl.ErrorRows WHERE SourceTable = 'Fact_Payments')   AS PaymentsRejected; "
+          SQLTask:SqlStatementSource="SELECT &#xA; (SELECT COUNT(*) FROM stg.Orders)            AS OrdersExtracted, &#xA; (SELECT COUNT(*) FROM fact.Fact_Orders)      AS OrdersLoaded, &#xA; (SELECT COUNT(*) FROM etl.ErrorRows WHERE SourceTable = 'Fact_Orders')     AS OrdersRejected, &#xA; (SELECT COUNT(*) FROM stg.OrderItems)        AS ItemsExtracted, &#xA; (SELECT COUNT(*) FROM fact.Fact_OrderItems)  AS ItemsLoaded, &#xA; (SELECT COUNT(*) FROM etl.ErrorRows WHERE SourceTable = 'Fact_OrderItems') AS ItemsRejected, &#xA; (SELECT COUNT(*) FROM stg.Payments)          AS PaymentsExtracted, &#xA; (SELECT COUNT(*) FROM fact.Fact_Payments)    AS PaymentsLoaded, &#xA; (SELECT COUNT(*) FROM etl.ErrorRows WHERE SourceTable = 'Fact_Payments')   AS PaymentsRejected; "
           SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
           <SQLTask:ResultBinding
             SQLTask:ResultName="OrdersExtracted"

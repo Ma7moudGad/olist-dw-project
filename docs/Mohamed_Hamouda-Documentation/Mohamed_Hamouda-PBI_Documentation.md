@@ -1,4 +1,4 @@
-## Power Query Operations – Completed
+## Power Query Operations 
 
 | # | Operation | Description |
 |---|---|---|
@@ -10,8 +10,6 @@
 | 6 | Handle Nulls | Replaced missing values with meaningful labels |
 | 7 | Final Data Types | Ensured correct data types for reporting and relationships |
 | 8 | Refresh Validation | Refreshed all queries successfully with no errors |
-
-**Status:** Completed.
 
 ## Role of Each Table
 
@@ -139,7 +137,6 @@ The DAX implementation was reviewed to verify:
 - Measures are organized into logical Display Folders.
 - Measure descriptions and ownership are documented in the Measure Register.
 
-**Status: DAX Measures and Calculated Columns Reviewed.**
 
 ## What-If Analysis – Freight Discount %
 
@@ -462,5 +459,3 @@ Validation is pending until the dataset is loaded and ground-truth results are p
 | Orders (Distinct) | Pending | Pending | Pending | Pending |
 | Avg Delivery Days / On-Time % | Pending | Pending | Pending | Pending |
 
-
-**Status:** DAX explanations and context examples documented. 

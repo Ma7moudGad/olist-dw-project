@@ -11,8 +11,9 @@
   DTS:LocaleID="3073"
   DTS:ObjectName="00_Master"
   DTS:PackageType="5"
-  DTS:VersionBuild="1"
-  DTS:VersionGUID="{A8E9B089-A1A3-4776-957B-F8485053935B}">
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{0AC57033-9AC4-481C-A8E7-997CEE699174}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />

@@ -1,29 +1,105 @@
-﻿<?xml version="1.0"?>
-<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
-  DTS:refId="Package"
-  DTS:CreationDate="12/9/2026 4:52:34 PM"
-  DTS:CreationName="Microsoft.Package"
-  DTS:CreatorComputerName="LAPTOP-SV4KKTIV"
-  DTS:CreatorName="LAPTOP-SV4KKTIV\mahqa"
-  DTS:DTSID="{481FF2BD-4848-4720-8A55-09F71DF70669}"
-  DTS:ExecutableType="Microsoft.Package"
-  DTS:LastModifiedProductVersion="17.0.1010.2"
-  DTS:LocaleID="3073"
-  DTS:ObjectName="00_Master"
-  DTS:PackageType="5"
-  DTS:ProtectionLevel="0"
-  DTS:VersionBuild="2"
-  DTS:VersionGUID="{0AC57033-9AC4-481C-A8E7-997CEE699174}">
-  <DTS:Property
-    DTS:Name="PackageFormatVersion">8</DTS:Property>
-  <DTS:Variables />
-  <DTS:Executables />
-  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
-<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
-<!--If you manually edit this section and make a mistake, you can delete it. -->
-<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
-<Objects
-  Version="8">
-  <!--Each node below will contain properties that do not affect runtime behavior.-->
-</Objects>]]></DTS:DesignTimeProperties>
+<?xml version='1.0' encoding='utf-8'?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" DTS:refId="Package" DTS:CreationDate="12/9/2026 4:52:34 PM" DTS:CreationName="Microsoft.Package" DTS:CreatorComputerName="LAPTOP-SV4KKTIV" DTS:CreatorName="LAPTOP-SV4KKTIV\mahqa" DTS:DTSID="{481FF2BD-4848-4720-8A55-09F71DF70669}" DTS:ExecutableType="Microsoft.Package" DTS:LastModifiedProductVersion="17.0.1010.2" DTS:LocaleID="3073" DTS:ObjectName="00_Master" DTS:PackageType="5" DTS:ProtectionLevel="0" DTS:VersionBuild="3" DTS:VersionGUID="{B50F3997-55A0-4A8D-8121-3E6730F208A8}">
+  <DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{127152A1-82DD-4B66-86D8-DD65FDFEF08B}" DTS:IncludeInDebugDump="6789" DTS:Namespace="User" DTS:ObjectName="AuditID">
+      <DTS:VariableValue DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable DTS:CreationName="" DTS:DTSID="{9B7A4335-7FDA-4638-9090-2B7E9921A3A4}" DTS:EvaluateAsExpression="True" DTS:Expression="REPLACE(REPLACE(@[System::ExecutionInstanceGUID], &quot;{&quot;, &quot;&quot;), &quot;}&quot;, &quot;&quot;)" DTS:IncludeInDebugDump="2345" DTS:Namespace="User" DTS:ObjectName="RunID">
+      <DTS:VariableValue DTS:DataType="8">MASTER_RUN</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable DTS:refId="Package\ESQL_Audit_Start" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{88106D0E-18AB-42D5-BF53-0A44C93B6BA2}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="ESQL_Audit_Start" DTS:ThreadHint="0" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData SQLTask:Connection="{913FDABC-F0DB-46FE-99B0-EA2F39A931F5}" SQLTask:SqlStatementSource="INSERT INTO etl.AuditLog (RunID, PackageName, TaskName, StartTime, Status)&#10;OUTPUT CAST(INSERTED.AuditLogID AS INT) AS AuditID&#10;VALUES (?, N'00_Master', N'Master Pipeline', SYSDATETIME(), 'Running');" SQLTask:ResultType="ResultSetType_SingleRow">
+          <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::RunID" SQLTask:ParameterDirection="Input" SQLTask:DataType="129" SQLTask:ParameterSize="-1" />
+          <SQLTask:ResultBinding SQLTask:ResultName="0" SQLTask:DtsVariableName="User::AuditID" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\SEQ_ETL_Pipeline" DTS:CreationName="STOCK:SEQUENCE" DTS:Description="Sequence Container" DTS:DTSID="{A54BDD70-1B2C-42DB-AE86-66F6416BC2EF}" DTS:ExecutableType="STOCK:SEQUENCE" DTS:LocaleID="-1" DTS:ObjectName="SEQ_ETL_Pipeline">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable DTS:refId="Package\SEQ_ETL_Pipeline\ESQL_Cleanup_DW" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{FADA5E79-A004-4718-B5CA-D1AD5278CDCA}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="ESQL_Cleanup_DW" DTS:ThreadHint="0" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData SQLTask:Connection="{913FDABC-F0DB-46FE-99B0-EA2F39A931F5}" SQLTask:SqlStatementSource="DELETE FROM fact.Fact_OrderItems;&#10;DELETE FROM fact.Fact_Payments;&#10;DELETE FROM fact.Fact_Orders;&#10;DELETE FROM dim.Dim_Customer WHERE CustomerKey != -1;&#10;DELETE FROM dim.Dim_Product WHERE ProductKey != -1;&#10;DELETE FROM dim.Dim_Seller WHERE SellerKey != -1;&#10;DELETE FROM dim.Dim_PaymentType WHERE PaymentTypeKey != -1;" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable DTS:refId="Package\SEQ_ETL_Pipeline\EPT_10_Extract_Staging" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Execute Package Task" DTS:DTSID="{6654F236-D8FC-4FA5-A2A8-0CB4808FA212}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="EPT_10_Extract_Staging" DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>10_Extract_Staging.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable DTS:refId="Package\SEQ_ETL_Pipeline\EPT_20_Load_Dimensions" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Execute Package Task" DTS:DTSID="{F7C49F2A-B3BD-4D09-8E96-38F372014C14}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="EPT_20_Load_Dimensions" DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>20_Load_Dimensions.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable DTS:refId="Package\SEQ_ETL_Pipeline\EPT_30_Load_Facts" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Execute Package Task" DTS:DTSID="{E869265E-ECFD-4589-8FA0-F4663B5DF113}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="EPT_30_Load_Facts" DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>30_Load_Facts.dtsx</PackageName>
+              <ParameterAssignment>
+                <ParameterName>RunID</ParameterName>
+                <BindedVariableOrParameterName>User::RunID</BindedVariableOrParameterName>
+              </ParameterAssignment>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable DTS:refId="Package\SEQ_ETL_Pipeline\EPT_90_Validation" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Execute Package Task" DTS:DTSID="{5E8FAAAC-3474-46CE-916B-DEE18AC77FA0}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="EPT_90_Validation" DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>90_Validation.dtsx</PackageName>
+              <ParameterAssignment>
+                <ParameterName>RunID</ParameterName>
+                <BindedVariableOrParameterName>User::RunID</BindedVariableOrParameterName>
+              </ParameterAssignment>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint DTS:refId="Package\SEQ_ETL_Pipeline.PrecedenceConstraints[Constraint]" DTS:CreationName="" DTS:DTSID="{A8300958-6A41-4FF3-BA80-A5DE753E0B6D}" DTS:From="Package\SEQ_ETL_Pipeline\ESQL_Cleanup_DW" DTS:LogicalAnd="True" DTS:ObjectName="Constraint" DTS:To="Package\SEQ_ETL_Pipeline\EPT_10_Extract_Staging" />
+        <DTS:PrecedenceConstraint DTS:refId="Package\SEQ_ETL_Pipeline.PrecedenceConstraints[Constraint 1]" DTS:CreationName="" DTS:DTSID="{8BBDC215-021B-49E5-A268-9D9644E2F2CE}" DTS:From="Package\SEQ_ETL_Pipeline\EPT_10_Extract_Staging" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 1" DTS:To="Package\SEQ_ETL_Pipeline\EPT_20_Load_Dimensions" />
+        <DTS:PrecedenceConstraint DTS:refId="Package\SEQ_ETL_Pipeline.PrecedenceConstraints[Constraint 2]" DTS:CreationName="" DTS:DTSID="{8FAB71DC-ADDA-4C74-8389-180717567D09}" DTS:From="Package\SEQ_ETL_Pipeline\EPT_20_Load_Dimensions" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 2" DTS:To="Package\SEQ_ETL_Pipeline\EPT_30_Load_Facts" />
+        <DTS:PrecedenceConstraint DTS:refId="Package\SEQ_ETL_Pipeline.PrecedenceConstraints[Constraint 3]" DTS:CreationName="" DTS:DTSID="{FE6CB4F6-CC26-45F6-B32D-293159231DF1}" DTS:From="Package\SEQ_ETL_Pipeline\EPT_30_Load_Facts" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 3" DTS:To="Package\SEQ_ETL_Pipeline\EPT_90_Validation" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\ESQL_Audit_Success" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{8C1CF5DD-63A3-450F-A5CB-DC0F5E9E4300}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="ESQL_Audit_Success" DTS:ThreadHint="0" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData SQLTask:Connection="{913FDABC-F0DB-46FE-99B0-EA2F39A931F5}" SQLTask:SqlStatementSource="UPDATE etl.AuditLog&#10;SET EndTime = SYSDATETIME(),&#10;    Status  = 'Success'&#10;WHERE AuditLogID = ?;">
+          <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::AuditID" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable DTS:refId="Package\ESQL_Audit_Failure" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{2AC1F5FE-4F9B-4EAE-B7C6-0099AE424366}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="ESQL_Audit_Failure" DTS:ThreadHint="0" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData SQLTask:Connection="{913FDABC-F0DB-46FE-99B0-EA2F39A931F5}" SQLTask:SqlStatementSource="UPDATE etl.AuditLog&#10;SET EndTime = SYSDATETIME(),&#10;    Status  = 'Failed',&#10;    Notes   = N'Pipeline failed inside SEQ_ETL_Pipeline'&#10;WHERE AuditLogID = ?;">
+          <SQLTask:ParameterBinding SQLTask:ParameterName="0" SQLTask:DtsVariableName="User::AuditID" SQLTask:ParameterDirection="Input" SQLTask:DataType="3" SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint]" DTS:CreationName="" DTS:DTSID="{42D37C0D-53A7-4A40-AD76-221009339D3B}" DTS:From="Package\ESQL_Audit_Start" DTS:LogicalAnd="True" DTS:ObjectName="Constraint" DTS:To="Package\SEQ_ETL_Pipeline" />
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 1]" DTS:CreationName="" DTS:DTSID="{F8D271FD-84F8-4900-A82D-F4CEBDF4EAA8}" DTS:From="Package\SEQ_ETL_Pipeline" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 1" DTS:To="Package\ESQL_Audit_Success" DTS:Value="0" />
+    <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[Constraint 2]" DTS:CreationName="" DTS:DTSID="{F9D123BA-6485-4EA8-8211-4336FFC8D846}" DTS:From="Package\SEQ_ETL_Pipeline" DTS:LogicalAnd="True" DTS:ObjectName="Constraint 2" DTS:To="Package\ESQL_Audit_Failure" DTS:Value="1" />
+  </DTS:PrecedenceConstraints>
 </DTS:Executable>

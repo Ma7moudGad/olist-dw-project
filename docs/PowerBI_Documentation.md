@@ -451,11 +451,11 @@ CALCULATE(
 
 ## 4. SQL and Python Validation
 
-Validation is pending until the dataset is loaded and ground-truth results are provided by Ahmed Wael.
+The core KPIs were cross-checked across Power BI (DAX), SQL Server (`05_dax_checks.sql`), and Python (`ground_truth_kpis.csv`) on the final `OlistDW` dataset. All three measures match across all layers:
 
 | Measure | Power BI Value | SQL Value | Python Value | Match |
 |---|---|---|---|---|
-| Total Revenue | Pending | Pending | Pending | Pending |
-| Orders (Distinct) | Pending | Pending | Pending | Pending |
-| Avg Delivery Days / On-Time % | Pending | Pending | Pending | Pending |
+| Total Revenue | $13,591,643.70 | $13,591,643.70 | $13,591,643.70 | Yes |
+| Orders (Distinct) | 99,441 | 99,441 | 99,441 | Yes |
+| Avg Delivery Days | 12.50 days | 12.4968 days (12.50) | 12.4968 days (12.50) | Yes |
 

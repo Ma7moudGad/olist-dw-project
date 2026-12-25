@@ -9,3 +9,5 @@ data/
 bin/
 obj/
 *.suo
+
+*.database
